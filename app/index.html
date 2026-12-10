@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aevum Invoice Pay — tUSD8 invoices on QDay Aevum</title>
+  <meta name="description" content="Non-custodial tUSD8 invoicing on QDay Aevum testnet. Create an invoice, pay it with tUSD8 — or in one click with EIP-2612 permit. Built for Aevum Builder Challenge #1." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <div>
+        <h1>Aevum Invoice Pay</h1>
+        <p>Non-custodial tUSD8 invoices · QDay Aevum testnet</p>
+      </div>
+    </div>
+    <div class="wallet-box">
+      <span id="networkBadge" class="badge">Not connected</span>
+      <button id="connectBtn" class="btn primary">Connect wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="deployBanner" class="banner warn" hidden>
+      <strong>Contract deployment pending.</strong>
+      The InvoicePay contract is built and fully tested, but it is not deployed to Aevum
+      testnet yet — the deployer wallet is waiting for testnet tQDAY from the QDay faucet.
+      Follow the steps in the repo README to deploy, then this demo goes live.
+    </section>
+
+    <section class="hero">
+      <h2>Send an invoice. Get paid in stablecoin.</h2>
+      <p>
+        A merchant creates an invoice denominated in <strong>tUSD8</strong> (6 decimals).
+        The payer settles it on-chain — either with a classic approve + pay, or in a
+        <strong>single transaction with an EIP-2612 permit</strong>. Funds move directly
+        payer → merchant; the contract never holds user funds.
+      </p>
+      <div class="links">
+        <a id="contractLink" href="#" target="_blank" rel="noopener">Contract on explorer ↗</a>
+        <a href="https://faucet.qday.info" target="_blank" rel="noopener">Get test tQDAY + tUSD8 ↗</a>
+        <a href="https://github.com/shasaderu/aevum-invoice-pay" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Your wallet</h3>
+        <div class="row"><span>Address</span><code id="walletAddr">—</code></div>
+        <div class="row"><span>tQDAY (gas)</span><strong id="gasBal">—</strong></div>
+        <div class="row"><span>tUSD8 balance</span><strong id="tokenBal">—</strong></div>
+        <div class="row"><span>Network</span><strong id="netName">—</strong></div>
+        <button id="switchBtn" class="btn" hidden>Switch to Aevum testnet</button>
+      </div>
+
+      <div class="card">
+        <h3>Create invoice</h3>
+        <label>Payer wallet address
+          <input id="payerInput" type="text" placeholder="0x…" spellcheck="false" />
+        </label>
+        <label>Amount (tUSD8)
+          <input id="amountInput" type="number" min="0.000001" step="0.000001" placeholder="25.00" />
+        </label>
+        <label>Due date
+          <input id="dueInput" type="datetime-local" />
+        </label>
+        <label>Memo (optional)
+          <input id="memoInput" type="text" maxlength="120" placeholder="Design work — Dec 2026" />
+        </label>
+        <button id="createBtn" class="btn primary wide">Create invoice</button>
+        <p class="hint">You are the merchant. The payer settles the exact amount in tUSD8.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h3>Invoices</h3>
+        <button id="refreshBtn" class="btn small">Refresh</button>
+      </div>
+      <div id="invoiceList" class="invoice-list">
+        <p class="empty">Connect your wallet to load invoices.</p>
+      </div>
+    </section>
+
+    <section id="statusBox" class="status" hidden></section>
+
+    <footer>
+      <p>
+        Built for <a href="https://dorahacks.io/hackathon/qday/detail" target="_blank" rel="noopener">Aevum Builder Challenge #1</a>
+        · Chain 44005 · tUSD8 <code>0x4565…3483</code> ·
+        <a href="https://explorer-test.qday.info" target="_blank" rel="noopener">explorer-test.qday.info</a>
+      </p>
+      <p class="muted">Testnet only. No real funds. Contract source: <code>contracts/src/InvoicePay.sol</code> (MIT).</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
