@@ -7,9 +7,17 @@ A merchant creates an invoice denominated in tUSD8. The payer settles it on-chai
 either with a classic `approve` + `pay`, or in **one transaction with an EIP-2612
 permit**. Funds move directly payer → merchant; the contract never holds user funds.
 
-- **Live demo:** https://shasaderu.github.io/aevum-invoice-pay/
+- **Live demo:** https://shasaderu.github.io/aevum-invoice-pay/ (after the repo step below)
 - **Contract:** `TBD — deploys after the faucet step below` (see [Deployment status](#deployment-status))
 - **Explorer:** https://explorer-test.qday.info
+
+> **Two one-minute human steps remain** (both need the user's GitHub/Discord login,
+> the VM's tokens cannot do them): **(1)** create the empty public repo
+> `aevum-invoice-pay` at https://github.com/new, then run
+> `bash scripts/push-to-github.sh` — it pushes the code and publishes the demo;
+> **(2)** Discord `/faucet` for the deployer address, then run
+> `bash scripts/deploy-real.sh` — it deploys the contract and runs the real
+> testnet end-to-end test.
 
 ## What it does
 

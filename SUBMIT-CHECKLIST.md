@@ -4,11 +4,17 @@ Event: https://dorahacks.io/hackathon/qday/detail
 Submissions close: **Fri 11 Dec 2026, 15:00 WIB** (16:00 HKT / 08:00 UTC).
 Registered as: solo, GitHub `shasaderu` (registered 16 Nov 2026).
 
-> Status at writing: contract built + tested, demo live, **real testnet deployment
-> pending the one faucet step** (see README "Get test tokens"). Run
-> `bash scripts/deploy-real.sh` after the Discord `/faucet` step, then fill the
-> fields below from `deployment.json`. Do NOT submit before the contract address
-> and demo are live with the real deployment.
+> Status at writing: contract built + tested, demo built and verified serving
+> locally, **repo creation + real testnet deployment pending two one-minute human
+> steps** (the VM's GitHub token cannot create repos, and the deployer wallet
+> needs testnet tQDAY from the Discord faucet):
+> 1. Create the EMPTY public repo `aevum-invoice-pay` at https://github.com/new,
+>    then run `bash scripts/push-to-github.sh` (pushes code, publishes demo,
+>    enables Pages).
+> 2. Discord `/faucet` for `0xFdf6870BFF4bE0C312172335d3E2818ea3EcfD71`,
+>    then run `bash scripts/deploy-real.sh` (deploys contract + real E2E).
+> After both, fill the fields below from `deployment.json`. Do NOT submit before
+> the contract address and demo are live with the real deployment.
 
 ## Fields to paste into the DoraHacks submission form
 
