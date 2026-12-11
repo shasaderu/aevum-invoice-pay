@@ -1,0 +1,15 @@
+{
+  "contract": "0x813260be9a2d8ce148ba443fbab3bbcb16855ce1",
+  "deployTx": "0x1a365140581d084473d9fb58f8c8db8539946d40f8fc3768edff4519ec4b2ef3",
+  "chainId": 44005,
+  "rpc": "https://rpc-test.qday.info",
+  "explorer": "https://explorer-test.qday.info",
+  "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "deployer": "0xFdf6870BFF4bE0C312172335d3E2818ea3EcfD71",
+  "liveCheck": {
+    "invoiceId": 0,
+    "createInvoiceCount": 1,
+    "cancelTx": "0xd0086e9b492b49bb1138b8f045c9df40a27a7e8ee7be16b600e08df081fe2f3d",
+    "finalStatus": 2
+  }
+}

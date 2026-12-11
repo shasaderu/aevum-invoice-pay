@@ -14,7 +14,7 @@ export const CONFIG = {
     name: 'tUSD8',
   },
   // Set by scripts/deploy-real.sh after deployment. Empty = not deployed yet.
-  contractAddress: '',
+  contractAddress: '0x813260be9a2d8ce148ba443fbab3bbcb16855ce1',
   faucetUrl: 'https://faucet.qday.info',
   repoUrl: 'https://github.com/shasaderu/aevum-invoice-pay',
   hackathonUrl: 'https://dorahacks.io/hackathon/qday/detail',

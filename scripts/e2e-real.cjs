@@ -35,15 +35,27 @@ async function main() {
   const tusd8Bal = await tusd8.balanceOf(deployer.address);
   log('deployer:', deployer.address, '| tQDAY:', ethers.formatEther(gas), '| tUSD8:', ethers.formatUnits(tusd8Bal, 6));
   if (gas < ethers.parseEther('0.01')) throw new Error('deployer has < 0.01 tQDAY — run the Discord /faucet step first');
-  if (tusd8Bal < 3_000_000n) throw new Error('deployer has < 3 tUSD8 — run the Discord /faucet step first');
+  if (tusd8Bal < 2_000_000n) throw new Error('deployer has < 2 tUSD8 — run the Discord /faucet step first');
 
-  // Fresh payer wallet, funded with 3 tUSD8 by the deployer.
-  const payer = ethers.Wallet.createRandom().connect(provider);
-  log('payer (fresh):', payer.address);
-  const fundGas = await provider.getBalance(payer.address);
-  const fundTx = await tusd8.transfer(payer.address, 3_000_000n);
+  // Fresh payer wallet, funded with 2 tUSD8 + gas by the deployer.
+  // The payer key is SAVED to e2e-payer.json and REUSED on re-runs, so a
+  // failed run never strands funds in a throwaway wallet again.
+  const PAYER_FILE = path.join(ROOT, 'e2e-payer.json');
+  let payer;
+  if (fs.existsSync(PAYER_FILE)) {
+    payer = new ethers.Wallet(JSON.parse(fs.readFileSync(PAYER_FILE, 'utf8')).privateKey, provider);
+    log('payer (reused):', payer.address);
+  } else {
+    payer = ethers.Wallet.createRandom().connect(provider);
+    fs.writeFileSync(PAYER_FILE, JSON.stringify({ address: payer.address, privateKey: payer.privateKey }), { mode: 0o600 });
+    log('payer (fresh, key saved):', payer.address);
+  }
+  const gasTx = await deployer.sendTransaction({ to: payer.address, value: ethers.parseEther('0.01') });
+  await gasTx.wait();
+  log('funded payer with 0.01 tQDAY gas, tx:', gasTx.hash);
+  const fundTx = await tusd8.transfer(payer.address, 2_000_000n);
   await fundTx.wait();
-  log('funded payer with 3 tUSD8, tx:', fundTx.hash);
+  log('funded payer with 2 tUSD8, tx:', fundTx.hash);
 
   const payAsPayer = new ethers.Contract(payAddr, artifact.abi, payer);
   const tusd8AsPayer = tusd8.connect(payer);

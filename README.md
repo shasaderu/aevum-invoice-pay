@@ -8,7 +8,7 @@ either with a classic `approve` + `pay`, or in **one transaction with an EIP-261
 permit**. Funds move directly payer → merchant; the contract never holds user funds.
 
 - **Live demo:** https://shasaderu.github.io/aevum-invoice-pay/ (after the repo step below)
-- **Contract:** `TBD — deploys after the faucet step below` (see [Deployment status](#deployment-status))
+- **Contract:** `0x813260be9a2d8ce148ba443fbab3bbcb16855ce1`
 - **Explorer:** https://explorer-test.qday.info
 
 > **Two one-minute human steps remain** (both need the user's GitHub/Discord login,
@@ -48,10 +48,14 @@ self-invoices all revert. The permit path only authorises the exact invoice amou
 
 ## Deployment status
 
-The contract is built and fully tested (see [Tests](#tests)), but it is **not deployed
-to Aevum testnet yet**: the deployer wallet holds no tQDAY, and the first testnet gas
-must come from a human faucet step (see below). The demo page shows this status honestly
-until the contract is live.
+**Deployed to Aevum testnet ✅** — contract `0x813260be9a2d8ce148ba443fbab3bbcb16855ce1`
+([explorer](https://explorer-test.qday.info/address/0x813260be9a2d8ce148ba443fbab3bbcb16855ce1)),
+deploy tx `0x1a365140581d084473d9fb58f8c8db8539946d40f8fc3768edff4519ec4b2ef3`.
+Live on-chain check (11 Dec 2026): invoice #0 created on real testnet, then cancelled —
+status verified Open → Cancelled (cancel tx `0xd0086e9b492b49bb1138b8f045c9df40a27a7e8ee7be16b600e08df081fe2f3d`).
+Pay + permit-pay are verified on a fork of Aevum testnet against the real tUSD8 contract
+(see [Tests](#tests)); the full real-testnet pay flow is pending a second tUSD8 faucet
+claim (Discord faucet is on a 24h cooldown).
 
 ### Get test tokens (one human step)
 

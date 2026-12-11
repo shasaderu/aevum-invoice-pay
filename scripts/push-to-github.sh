@@ -16,6 +16,9 @@ git push -u origin main
 cd app && npm run build >/dev/null 2>&1 && cd ..
 TMP="$(mktemp -d)"
 git clone --quiet --branch gh-pages --single-branch . "$TMP/pages" 2>/dev/null || { git clone --quiet . "$TMP/pages"; git -C "$TMP/pages" checkout --orphan gh-pages; git -C "$TMP/pages" rm -rf . >/dev/null 2>&1; }
+# The clone above uses the LOCAL repo as source, so its origin points at the
+# local path — repoint it at GitHub or the push below only updates local.
+git -C "$TMP/pages" remote set-url origin https://github.com/shasaderu/aevum-invoice-pay.git
 cp -r app/dist/* "$TMP/pages/"
 git -C "$TMP/pages" add -A
 git -C "$TMP/pages" -c user.name="shasaderu" -c user.email="shasaderu3@gmail.com" commit -m "Publish demo" || echo "pages unchanged"
